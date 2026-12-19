@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>bitcircus101 – Termine: #community</title>
+    <link>https://bitcircus101.de/events</link>
+    <description>Gefiltert nach #community – alle Termine im bitcircus101 mit diesem Schlagwort.</description>
+    <language>de-de</language>
+    <ttl>30</ttl>
+    <image>
+      <url>https://bitcircus101.de/images/icon-192.png</url>
+      <title>bitcircus101 – Termine: #community</title>
+      <link>https://bitcircus101.de/events</link>
+    </image>
+    <lastBuildDate>Sat, 12 Dec 2026 00:17:12 +0000</lastBuildDate>
+    <atom:link href="https://bitcircus101.de/feeds/tag/community.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>[2026-12-30 20:00] Treffen: Bolle-Bonn.de @ Dorotheenstraße 101 Bonn</title>
+      <link>https://bitcircus101.de/e/5c48e8519d9c/</link>
+      <description>Treffen: Bolle-Bonn.de · 2026-12-30</description>
+      <content:encoded>&lt;p&gt;&lt;a href=&quot;https://bitcircus101.de/e/5c48e8519d9c/&quot;&gt;Details, Kalendereintrag (.ics) und Ort&lt;/a&gt;&lt;/p&gt;</content:encoded>
+      <pubDate>Mon, 31 Aug 2026 14:17:23 +0000</pubDate>
+      <guid isPermaLink="false">B7E4662F-A7A4-4FC0-8143-79C8C362E2D0-20261230T2000</guid>
+    </item>
+    <item>
+      <title>[2027-01-23 11:00] 🚂🚃💺 bitcircus101 🚟 on rails</title>
+      <link>https://bitcircus101.de/e/28880dc95bb5/</link>
+      <description>Bahn-Event mit Vorträgen und Aktionen. Einfahrt 11 Uhr, open end. Anmeldung an info@bitcircus101.de.</description>
+      <content:encoded>&lt;p&gt;Bahn-Event mit Vorträgen und Aktionen. Einfahrt 11 Uhr, open end. Anmeldung an info@bitcircus101.de.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://bitcircus101.de/e/28880dc95bb5/&quot;&gt;Details, Kalendereintrag (.ics) und Ort&lt;/a&gt;&lt;/p&gt;</content:encoded>
+      <pubDate>Sat, 12 Dec 2026 00:17:12 +0000</pubDate>
+      <guid isPermaLink="false">02e2dfe7-ffb2-4fcf-88df-7445de961536@bitcircus101.de-20270123T1100</guid>
+    </item>
+    <item>
+      <title>[2027-01-27 20:00] Treffen: Bolle-Bonn.de @ Dorotheenstraße 101 Bonn</title>
+      <link>https://bitcircus101.de/e/5b4f5ac61ac7/</link>
+      <description>Treffen: Bolle-Bonn.de · 2027-01-27</description>
+      <content:encoded>&lt;p&gt;&lt;a href=&quot;https://bitcircus101.de/e/5b4f5ac61ac7/&quot;&gt;Details, Kalendereintrag (.ics) und Ort&lt;/a&gt;&lt;/p&gt;</content:encoded>
+      <pubDate>Mon, 31 Aug 2026 14:17:23 +0000</pubDate>
+      <guid isPermaLink="false">B7E4662F-A7A4-4FC0-8143-79C8C362E2D0-20270127T2000</guid>
+    </item>
+    <item>
+      <title>[2027-02-24 20:00] Treffen: Bolle-Bonn.de @ Dorotheenstraße 101 Bonn</title>
+      <link>https://bitcircus101.de/e/652dd2404ef4/</link>
+      <description>Treffen: Bolle-Bonn.de · 2027-02-24</description>
+      <content:encoded>&lt;p&gt;&lt;a href=&quot;https://bitcircus101.de/e/652dd2404ef4/&quot;&gt;Details, Kalendereintrag (.ics) und Ort&lt;/a&gt;&lt;/p&gt;</content:encoded>
+      <pubDate>Mon, 31 Aug 2026 14:17:23 +0000</pubDate>
+      <guid isPermaLink="false">B7E4662F-A7A4-4FC0-8143-79C8C362E2D0-20270224T2000</guid>
+    </item>
+  </channel>
+</rss>
