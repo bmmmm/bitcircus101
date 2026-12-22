@@ -59,7 +59,7 @@ const entry = (extra = {}) => ({
   title: "Vortrag: Öffentliche Dateninfrastruktur",
   subtitle: "",
   description: "Erster Absatz.\n\nZweiter Absatz mit https://example.org/pfad. Ende.",
-  location: "Dorotheenstraße 101, 53113 Bonn",
+  location: "Dorotheenstraße 101, 53111 Bonn",
   date: "2026-09-18",
   time: "20:30",
   endDate: "2026-09-18",
@@ -242,7 +242,7 @@ describe("renderEventPage", () => {
     assert.match(html, /<time datetime="2026-09-18T20:30">/);
     assert.match(
       html,
-      /href="https:\/\/www\.openstreetmap\.org\/search\?query=Dorotheenstra%C3%9Fe%20101%2C%2053113%20Bonn" target="_blank" rel="noopener noreferrer"/
+      /href="https:\/\/www\.openstreetmap\.org\/search\?query=Dorotheenstra%C3%9Fe%20101%2C%2053111%20Bonn" target="_blank" rel="noopener noreferrer"/
     );
     assert.match(html, /href="\.\.\/\.\.\/events\.html\?tags=vortrag"[^>]*>#vortrag</);
     assert.match(html, /<p>Erster Absatz\.<\/p>/);

@@ -1123,7 +1123,7 @@ describe("generateRSS", () => {
     title: "Crowd Gaming",
     subtitle: "",
     description: "Laser pointer fun",
-    location: "Dorotheenstraße 101, 53113 Bonn",
+    location: "Dorotheenstraße 101, 53111 Bonn",
     date: "2026-03-21",
     time: "20:00",
     tags: ["Games", "HackerSpace"],
@@ -1134,7 +1134,7 @@ describe("generateRSS", () => {
 
   it("includes date and location in title", () => {
     const xml = generateRSS([baseCard]);
-    assert.match(xml, /\[2026-03-21 20:00\] Crowd Gaming @ Dorotheenstraße 101, 53113 Bonn/);
+    assert.match(xml, /\[2026-03-21 20:00\] Crowd Gaming @ Dorotheenstraße 101, 53111 Bonn/);
   });
 
   it("omits @ location when location is empty", () => {
@@ -1529,7 +1529,7 @@ describe("generateICS", () => {
   const baseCard = {
     title: "Crowd Gaming",
     description: "Laser fun",
-    location: "Dorotheenstraße 101, 53113 Bonn",
+    location: "Dorotheenstraße 101, 53111 Bonn",
     date: "2026-03-21",
     time: "20:00",
     endDate: "2026-03-21",
@@ -1595,7 +1595,7 @@ describe("generateICS", () => {
     // Separator commas stay raw (list of TEXT values); LOCATION is one TEXT value, so
     // its comma IS escaped.
     assert.match(ics, /CATEGORIES:games,community/);
-    assert.match(ics, /LOCATION:Dorotheenstraße 101\\, 53113 Bonn/);
+    assert.match(ics, /LOCATION:Dorotheenstraße 101\\, 53111 Bonn/);
   });
 
   it("escapes special chars inside an individual category value", () => {
