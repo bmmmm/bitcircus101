@@ -160,12 +160,6 @@
     return next;
   }
 
-  // The field predicates isCalendarDate / isCleanHttpsUrl used to sit here, on
-  // the theory that the browser would one day want them. It never did, while a
-  // second Node consumer (the job board's gate) arrived and had to import this
-  // whole funding module to reach them. They now live in scripts/validate.mjs
-  // as plain ESM — see #48.
-
   return {
     BAR_WIDTH: BAR_WIDTH,
     rawPercent: rawPercent,

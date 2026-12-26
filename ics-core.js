@@ -165,8 +165,6 @@
       // -1 is the last day), else DTSTART's day. A month lacking the day
       // (BYMONTHDAY=31 in February) is skipped, not clamped, and the skipped
       // slot does not count toward COUNT — RFC5545 ignores invalid dates.
-      // Before this branch existed such series fell through to the warn below
-      // and silently vanished from the site ("jeden 15." never rendered).
       var mdays = [];
       if (p.BYMONTHDAY) {
         p.BYMONTHDAY.split(",").forEach(function (tok) {

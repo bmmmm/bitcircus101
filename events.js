@@ -197,7 +197,7 @@
   }
 
   // Filter BEFORE the 30-cap so tags/search can reach events 31–40 of the
-  // loaded window (the old order capped first and made them unreachable).
+  // loaded window (capping first would make them unreachable).
   function visibleEvents() {
     var tokens = searchTokens();
     return pool().filter(function (e) {
@@ -614,7 +614,6 @@
         // Another group's event says whose it is, and leads there:
         // "veranstaltet von X · their site ↗" for a home source, "externer
         // Termin von X" for a friend's, nothing for ours (events-core origin).
-        // The small "Kalender: X" badge it replaces went unnoticed.
         var from = core && core.origin ? core.origin(relMap, sites, e) : null;
         if (from) {
           var fromInner = '<span class="event-card__origin-kind">' + from.kind + "</span> " +
