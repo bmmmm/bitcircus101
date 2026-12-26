@@ -472,6 +472,23 @@ function withOptional(base, fields) {
   return out;
 }
 
+// One interactive change: build it (printing why it is refused), ask, write.
+// `question` gets the built data, for prompts that quote the new value.
+async function confirmAndWrite(rl, mutate, question) {
+  let next;
+  try {
+    next = mutate();
+  } catch (e) {
+    console.error("✗ " + e.message);
+    return;
+  }
+  if (await confirm(rl, question(next))) {
+    commitWrite(next);
+  } else {
+    console.log("  Abgebrochen — nichts geschrieben.");
+  }
+}
+
 export async function interactiveAddEinmalig(date, rl = null) {
   const own = !rl;
   // Only guard when we open our own readline — called from the menu one is
@@ -513,18 +530,11 @@ export async function interactiveAddEinmalig(date, rl = null) {
       { tagline, description, icon, url1, url2 }
     );
 
-    let next;
-    try {
-      next = addEinmalig(read(), obj, date);
-    } catch (e) {
-      console.error("✗ " + e.message);
-      return;
-    }
-    if (await confirm(rl, `  Projekt "${id}" hinzufügen und speichern?`)) {
-      commitWrite(next);
-    } else {
-      console.log("  Abgebrochen — nichts geschrieben.");
-    }
+    await confirmAndWrite(
+      rl,
+      () => addEinmalig(read(), obj, date),
+      () => `  Projekt "${id}" hinzufügen und speichern?`
+    );
   } finally {
     if (own) rl.close();
   }
@@ -565,18 +575,11 @@ export async function interactiveMonthly(date, rl = null) {
         { id, title, monthly },
         { tagline, description, icon, url1, url2 }
       );
-      let next;
-      try {
-        next = addMonatlich(read(), obj, date);
-      } catch (e) {
-        console.error("✗ " + e.message);
-        return;
-      }
-      if (await confirm(rl, `  Kosten "${id}" hinzufügen und speichern?`)) {
-        commitWrite(next);
-      } else {
-        console.log("  Abgebrochen — nichts geschrieben.");
-      }
+      await confirmAndWrite(
+        rl,
+        () => addMonatlich(read(), obj, date),
+        () => `  Kosten "${id}" hinzufügen und speichern?`
+      );
     } else if (choice === "2") {
       const data = read();
       const ids = (data.monatlich || []).map((m) => m.id);
@@ -586,18 +589,11 @@ export async function interactiveMonthly(date, rl = null) {
       }
       console.log("  Vorhanden: " + ids.join(", "));
       const id = (await rl.question("  Welche id entfernen? ")).trim();
-      let next;
-      try {
-        next = removeItem(data, id, date);
-      } catch (e) {
-        console.error("✗ " + e.message);
-        return;
-      }
-      if (await confirm(rl, `  "${id}" wirklich entfernen?`)) {
-        commitWrite(next);
-      } else {
-        console.log("  Abgebrochen — nichts geschrieben.");
-      }
+      await confirmAndWrite(
+        rl,
+        () => removeItem(data, id, date),
+        () => `  "${id}" wirklich entfernen?`
+      );
     } else {
       console.log("  Ungültige Auswahl.");
     }
@@ -643,33 +639,18 @@ export async function interactiveMenu(rl = null) {
         integer: true,
         unit: "Euro",
       });
-      let next;
-      try {
-        next = raiseProject(read(), id, amount, date);
-      } catch (e) {
-        console.error("✗ " + e.message);
-        return;
-      }
-      const p = next.einmalig.find((x) => x.id === id);
-      if (await confirm(rl, `  "${id}" auf ${p.raised} setzen und speichern?`)) {
-        commitWrite(next);
-      } else {
-        console.log("  Abgebrochen — nichts geschrieben.");
-      }
+      await confirmAndWrite(
+        rl,
+        () => raiseProject(read(), id, amount, date),
+        (next) => `  "${id}" auf ${next.einmalig.find((x) => x.id === id).raised} setzen und speichern?`
+      );
     } else if (choice === "2") {
       const id = (await rl.question("  Projekt-id: ")).trim();
-      let next;
-      try {
-        next = finishProject(read(), id, date);
-      } catch (e) {
-        console.error("✗ " + e.message);
-        return;
-      }
-      if (await confirm(rl, `  "${id}" als erreicht markieren und speichern?`)) {
-        commitWrite(next);
-      } else {
-        console.log("  Abgebrochen — nichts geschrieben.");
-      }
+      await confirmAndWrite(
+        rl,
+        () => finishProject(read(), id, date),
+        () => `  "${id}" als erreicht markieren und speichern?`
+      );
     } else if (choice === "3") {
       await interactiveAddEinmalig(date, rl);
     } else if (choice === "4") {
@@ -682,18 +663,11 @@ export async function interactiveMenu(rl = null) {
         max: 7,
         integer: true,
       });
-      let next;
-      try {
-        next = setPulse(read(), level, date);
-      } catch (e) {
-        console.error("✗ " + e.message);
-        return;
-      }
-      if (await confirm(rl, `  Puls-Level ${level} anhängen und speichern?`)) {
-        commitWrite(next);
-      } else {
-        console.log("  Abgebrochen — nichts geschrieben.");
-      }
+      await confirmAndWrite(
+        rl,
+        () => setPulse(read(), level, date),
+        () => `  Puls-Level ${level} anhängen und speichern?`
+      );
     } else if (choice === "6") {
       const n = await askNumber(rl, "  Gesamt-% 0..100", { min: 0, max: 100 });
       if (await confirm(rl, `  funding.json auf ${Math.round(n)}% setzen?`)) {
