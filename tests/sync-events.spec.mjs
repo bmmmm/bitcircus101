@@ -1971,191 +1971,38 @@ describe("card pipeline — golden output", () => {
   }
 ]`;
 
-  const GOLDEN_CARDS_FILTERED = `[
-  {
-    "id": "e0c1cde9b67a",
-    "title": "Crowd Gaming",
-    "subtitle": "",
-    "description": "Wir spielen Retro-Spiele und puzzeln den ganzen Abend.",
-    "location": "Heerstraße 101 53111 Bonn",
-    "date": "2099-03-20",
-    "time": "20:00",
-    "endDate": "2099-03-20",
-    "endTime": "23:00",
-    "tags": [
-      "#retro-gaming",
-      "#chaos",
-      "#gaming",
-      "#spieletreff"
-    ],
-    "type": "special",
-    "source": "Extern e.V.",
-    "uid": "evt-1@example.com",
-    "calendarUrl": "https://example.org/programm/crowd-gaming",
-    "eventUrl": "https://example.org/programm/crowd-gaming"
-  },
-  {
-    "id": "42f5b30f24f6",
-    "title": "Tag der offenen Tür",
-    "subtitle": "",
-    "description": "Komm vorbei!",
-    "location": "",
-    "date": "2099-04-10",
-    "time": "",
-    "endDate": "2099-04-12",
-    "endTime": "",
-    "tags": [
-      "#offener-abend"
-    ],
-    "type": "special",
-    "source": "Extern e.V.",
-    "uid": "",
-    "calendarUrl": "https://extern.example.org/programm",
-    "eventUrl": "https://extern.example.org/programm"
-  },
-  {
-    "id": "15107eb32c8b",
-    "title": "Löt-Workshop für Einsteiger:innen und Fortgeschrittene aller Art",
-    "subtitle": "",
-    "description": "Hands-on Abend. #löten #hardware Mit Lötkolben und Platinen.",
-    "location": "",
-    "date": "2099-05-15",
-    "time": "18:00",
-    "endDate": "2099-05-15",
-    "endTime": "21:00",
-    "tags": [
-      "#löten",
-      "#hardware",
-      "#workshop"
-    ],
-    "type": "workshop",
-    "source": "Extern e.V.",
-    "uid": "evt-3@example.com",
-    "calendarUrl": "https://extern.example.org/programm",
-    "eventUrl": "https://extern.example.org/programm"
-  },
-  {
-    "id": "6867f3e2c39f",
-    "title": "linkup",
-    "subtitle": "",
-    "description": "Der klassische linkup Abend im Space: Leute treffen, Projekte zeigen, an Ideen schrauben und bei Mate über Technik reden. Bring dein aktuelles Projekt mit oder komm einfach so vorbei — es gibt immer etwas zu entdecken und jemanden zum Fachsimpeln.",
-    "location": "",
-    "date": "2099-06-11",
-    "time": "19:00",
-    "endDate": "",
-    "endTime": "",
-    "tags": [
-      "#meetup"
-    ],
-    "type": "linkup",
-    "source": "Extern e.V.",
-    "uid": "evt-4@example.com",
-    "calendarUrl": "https://extern.example.org/programm",
-    "eventUrl": "https://extern.example.org/programm"
-  }
-]`;
+  // The filtered and aggregated goldens describe the same four events as
+  // GOLDEN_CARDS_BUILTIN; only what differs is spelled out. Spreading keeps the
+  // key order, which the string comparisons pin too.
+  const GOLDEN_CARDS_FILTERED = JSON.stringify(
+    JSON.parse(GOLDEN_CARDS_BUILTIN).map(({ page, ...card }, i) => {
+      const link = card.eventUrl || "https://extern.example.org/programm";
+      // The second event has no UID, so its id depends on the source.
+      const id = i === 1 ? "42f5b30f24f6" : card.id;
+      return { ...card, id, source: "Extern e.V.", calendarUrl: link, eventUrl: link };
+    }),
+    null,
+    2
+  );
 
-  const GOLDEN_AGGREGATE = `{
-  "events": [
+  const GOLDEN_AGGREGATE = JSON.stringify(
     {
-      "id": "e0c1cde9b67a",
-      "title": "Crowd Gaming",
-      "subtitle": "",
-      "description": "Wir spielen Retro-Spiele und puzzeln den ganzen Abend.",
-      "location": "Heerstraße 101 53111 Bonn",
-      "date": "2099-03-20",
-      "time": "20:00",
-      "endDate": "2099-03-20",
-      "endTime": "23:00",
-      "tags": [
-        "#retro-gaming",
-        "#chaos",
-        "#gaming",
-        "#spieletreff"
+      events: JSON.parse(GOLDEN_CARDS_BUILTIN).map((card) => ({ ...card, firstSeen: NOW_ISO })),
+      sources: [
+        {
+          id: "bitcircus",
+          name: "bitcircus101",
+          fetchedAt: NOW_ISO,
+          status: "ok",
+          events: 4,
+          hash: "0123456789abcdef",
+          changedAt: null,
+        },
       ],
-      "type": "special",
-      "source": "bitcircus101",
-      "uid": "evt-1@example.com",
-      "calendarUrl": "https://example.org/programm/crowd-gaming",
-      "page": true,
-      "eventUrl": "https://example.org/programm/crowd-gaming",
-      "firstSeen": "2026-01-15T11:00:00.000Z"
     },
-    {
-      "id": "c219e25cd208",
-      "title": "Tag der offenen Tür",
-      "subtitle": "",
-      "description": "Komm vorbei!",
-      "location": "",
-      "date": "2099-04-10",
-      "time": "",
-      "endDate": "2099-04-12",
-      "endTime": "",
-      "tags": [
-        "#offener-abend"
-      ],
-      "type": "special",
-      "source": "bitcircus101",
-      "uid": "",
-      "calendarUrl": "https://nc.example.org/apps/calendar/p/abc",
-      "page": true,
-      "firstSeen": "2026-01-15T11:00:00.000Z"
-    },
-    {
-      "id": "15107eb32c8b",
-      "title": "Löt-Workshop für Einsteiger:innen und Fortgeschrittene aller Art",
-      "subtitle": "",
-      "description": "Hands-on Abend. #löten #hardware Mit Lötkolben und Platinen.",
-      "location": "",
-      "date": "2099-05-15",
-      "time": "18:00",
-      "endDate": "2099-05-15",
-      "endTime": "21:00",
-      "tags": [
-        "#löten",
-        "#hardware",
-        "#workshop"
-      ],
-      "type": "workshop",
-      "source": "bitcircus101",
-      "uid": "evt-3@example.com",
-      "calendarUrl": "https://nc.example.org/apps/calendar/p/abc",
-      "page": true,
-      "firstSeen": "2026-01-15T11:00:00.000Z"
-    },
-    {
-      "id": "6867f3e2c39f",
-      "title": "linkup",
-      "subtitle": "",
-      "description": "Der klassische linkup Abend im Space: Leute treffen, Projekte zeigen, an Ideen schrauben und bei Mate über Technik reden. Bring dein aktuelles Projekt mit oder komm einfach so vorbei — es gibt immer etwas zu entdecken und jemanden zum Fachsimpeln.",
-      "location": "",
-      "date": "2099-06-11",
-      "time": "19:00",
-      "endDate": "",
-      "endTime": "",
-      "tags": [
-        "#meetup"
-      ],
-      "type": "linkup",
-      "source": "bitcircus101",
-      "uid": "evt-4@example.com",
-      "calendarUrl": "https://nc.example.org/apps/calendar/p/abc",
-      "page": true,
-      "firstSeen": "2026-01-15T11:00:00.000Z"
-    }
-  ],
-  "sources": [
-    {
-      "id": "bitcircus",
-      "name": "bitcircus101",
-      "fetchedAt": "2026-01-15T11:00:00.000Z",
-      "status": "ok",
-      "events": 4,
-      "hash": "0123456789abcdef",
-      "changedAt": null
-    }
-  ]
-}`;
+    null,
+    2
+  );
 
   // Physical (folded) lines — generateICS output is CRLF-joined with a trailing CRLF.
   const GOLDEN_ICS_FEED = [
