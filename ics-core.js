@@ -65,7 +65,7 @@
     var exSet = {};
     exdates.forEach(function (d) { exSet[d.toDateString()] = true; });
     var out = [];
-    // Shared by the WEEKLY, MONTHLY-by-monthday + DAILY branches. Clamped to a
+    // Shared by the WEEKLY, MONTHLY-by-monthday, DAILY + YEARLY branches. Clamped to a
     // positive integer: with no COUNT cap, DAILY;INTERVAL=0 would never advance.
     var interval = Math.max(1, Math.floor(+p.INTERVAL) || 1);
 
@@ -224,7 +224,7 @@
       while (cy <= limit && genY < max) {
         genY++; // counts toward COUNT regardless of EXDATE (RFC5545)
         if (!exSet[cy.toDateString()]) out.push(new Date(cy));
-        cy.setFullYear(cy.getFullYear() + 1);
+        cy.setFullYear(cy.getFullYear() + interval);
       }
     } else {
       // Hourly, minutely, etc. are not expanded — surface it instead of silently

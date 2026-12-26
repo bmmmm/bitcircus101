@@ -323,6 +323,13 @@ describe("expandRRule — WEEKLY", () => {
   });
 });
 
+describe("expandRRule — YEARLY", () => {
+  it("honours INTERVAL=2 (every other year)", () => {
+    const dates = expandRRule(new Date(2020, 4, 9, 19, 0), "FREQ=YEARLY;INTERVAL=2;COUNT=3", []);
+    assert.deepEqual(dates.map((d) => d.getFullYear()), [2020, 2022, 2024]);
+  });
+});
+
 describe("expandRRule — MONTHLY by monthday", () => {
   it("expands BYMONTHDAY=15 (every 15th) with DTSTART's time", () => {
     const dtstart = new Date(2026, 0, 15, 19, 0);
