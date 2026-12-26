@@ -125,20 +125,10 @@
   // A deliberately COARSE momentum track. Each entry is an integer level
   // 0..PULSE_MAX (8 discrete heights) — NEVER a euro amount — so the public
   // file reveals only rhythm, not figures: nothing is 1:1 readable and there is
-  // no personal data to leak. The editing tools bucket a real delta into a level
-  // LOCALLY via pulseLevel(); only the resulting level is ever written out.
+  // no personal data to leak. The editing tool takes the level itself, never an
+  // amount.
   var PULSE_MAX = 7; // highest level index → 8 discrete heights (0..7)
   var PULSE_GLYPHS = "▁▂▃▄▅▆▇█"; // charAt(level) === glyph
-
-  // Bucket a raw value into a coarse 0..PULSE_MAX level against a scale (the
-  // value that should read as "full"). A zero/negative scale yields 0 so a
-  // missing scale never divides by zero; negative values floor at 0.
-  function pulseLevel(value, scale) {
-    var v = Math.max(0, num(value));
-    var s = num(scale);
-    if (s <= 0) return 0;
-    return clamp(Math.round((v / s) * PULSE_MAX), 0, PULSE_MAX);
-  }
 
   // One glyph for a level (clamped, rounded). Non-numbers fall back to the
   // baseline glyph so malformed data degrades quietly instead of throwing.
@@ -185,7 +175,6 @@
     donateTarget: donateTarget,
     PULSE_MAX: PULSE_MAX,
     PULSE_GLYPHS: PULSE_GLYPHS,
-    pulseLevel: pulseLevel,
     pulseGlyph: pulseGlyph,
     pulseSparkline: pulseSparkline,
     pushPulse: pushPulse,

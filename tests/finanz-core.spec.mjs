@@ -17,7 +17,6 @@ const {
   donateTarget,
   BAR_WIDTH,
   PULSE_MAX,
-  pulseLevel,
   pulseGlyph,
   pulseSparkline,
   pushPulse,
@@ -133,22 +132,6 @@ describe("donateTarget", () => {
   it("is internal for an empty or missing item", () => {
     assert.equal(donateTarget({}).external, false);
     assert.equal(donateTarget(null).href, "#dauerhaft");
-  });
-});
-
-describe("pulseLevel", () => {
-  it("buckets a value into 0..PULSE_MAX against a scale", () => {
-    assert.equal(pulseLevel(0, 100), 0);
-    assert.equal(pulseLevel(100, 100), PULSE_MAX);
-    assert.equal(pulseLevel(50, 100), Math.round(0.5 * PULSE_MAX)); // 4
-  });
-  it("returns 0 for a zero or negative scale (no divide-by-zero)", () => {
-    assert.equal(pulseLevel(50, 0), 0);
-    assert.equal(pulseLevel(50, -10), 0);
-  });
-  it("clamps over-scale and negative values into range", () => {
-    assert.equal(pulseLevel(999, 100), PULSE_MAX);
-    assert.equal(pulseLevel(-5, 100), 0);
   });
 });
 
