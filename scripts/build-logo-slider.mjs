@@ -39,18 +39,13 @@ function loadMeta() {
   }
 }
 
-function buildItem(filename, meta, emptyAlt) {
+function buildItem(filename, meta) {
   const rel = encodeURI(`images/logo-slider/${filename}`);
   const entry = meta[filename] || {};
   const displayName = entry.name || altFromFilename(filename);
-  const alt = emptyAlt ? "" : displayName;
-  const altAttr = alt === "" ? 'alt=""' : `alt="${esc(alt)}"`;
-  const img = `<img class="logo-slider__img" src="${PLACEHOLDER_SRC}" data-src="${esc(rel)}" ${altAttr} decoding="async" />`;
-  // Second (aria-hidden) slider set is just a visual duplicate for seamless scrolling —
-  // skip from tab order to avoid double focus stops
-  const tabAttr = emptyAlt ? ' tabindex="-1" aria-hidden="true"' : "";
+  const img = `<img class="logo-slider__img" src="${PLACEHOLDER_SRC}" data-src="${esc(rel)}" alt="${esc(displayName)}" decoding="async" />`;
   const inner = entry.url
-    ? `<a class="logo-slider__link" href="${esc(entry.url)}" target="_blank" rel="noopener noreferrer"${tabAttr} aria-label="${esc(displayName)} (externer Link)">${img}</a>`
+    ? `<a class="logo-slider__link" href="${esc(entry.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(displayName)} (externer Link)">${img}</a>`
     : img;
   return [
     "                                <div class=\"logo-slider__item\">",
@@ -69,14 +64,7 @@ function buildMarkup(files, meta) {
   ];
 
   for (const f of files) {
-    lines.push(buildItem(f, meta, false));
-  }
-
-  lines.push("                            </div>");
-  lines.push('                            <div class="logo-slider__set" aria-hidden="true">');
-
-  for (const f of files) {
-    lines.push(buildItem(f, meta, true));
+    lines.push(buildItem(f, meta));
   }
 
   lines.push("                            </div>");
