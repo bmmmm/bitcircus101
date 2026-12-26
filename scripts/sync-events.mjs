@@ -438,7 +438,7 @@ function buildFeedPlan(cards, calendars, prevFeeds, nowISO) {
   const warn = (msg) => console.warn(`::warning::${msg}`);
 
   // lastBuildDate is content-derived (feedBuildDate) — combined with
-  // writeIfChanged in syncFeedsDir this keeps a no-op sync from rewriting ~90
+  // syncFeedsDir writing only what changed, this keeps a no-op sync from rewriting ~90
   // files every hour (repo bloat on live).
   const emitPair = (base, list, { title, description }) => {
     files.push({ path: `${base}.ics`, data: generateICS(list, nowISO, { calName: title }) });
@@ -1118,14 +1118,14 @@ async function main() {
   }
 
   // Filtered per-tag/per-source feeds under feeds/ — the tree is fully owned by
-  // the sync (writeIfChanged + delete-what-vanished), see syncFeedsDir.
+  // the sync (write-if-changed + delete-what-vanished), see syncFeedsDir.
   const feedStats = syncFeedsDir("feeds", feedPlan.files);
   console.log(
     `Feeds: ${feedPlan.files.length} planned, ${feedStats.written} written, ${feedStats.removed} removed`
   );
 
   // Embed the same primary cards as schema.org JSON-LD in events.html — the
-  // page every RSS item link resolves to. Guarded like the feed loops: a
+  // page every RSS item link resolves to. Guarded: a
   // missing page or missing markers must not abort the sync.
   try {
     const page = readFileSync("events.html", "utf8");

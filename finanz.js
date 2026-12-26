@@ -16,8 +16,7 @@
  * FinanzCore.donateTarget so every view links consistently.
  *
  * The funding pulse (#funding-pulse) is rendered here too, from the same
- * response: it used to live in its own pulse.js with its own fetch, which
- * loaded finanz.json twice on every visit. Its output is DELIBERATELY opaque —
+ * response, so finanz.json loads once per visit. Its output is DELIBERATELY opaque —
  * no digits, no "€", no percentage — only 8 discrete bar glyphs (▁▂▃▄▅▆▇█)
  * that show rhythm, not amounts. Personal data is structurally impossible:
  * pulse stores only integer 0..7 levels, never a euro figure.
@@ -295,9 +294,8 @@
   // ── Init ────────────────────────────────────────────────────────────────
 
   function render(data) {
-    // The pulse first, and independent of the board: a throwing board item
-    // below ends in renderError, and the pulse (as its own file it had its
-    // own fetch and catch) must not disappear with it.
+    // The pulse first: a throwing board item below ends in renderError, and the
+    // pulse must not disappear with it.
     renderPulse(
       document.getElementById("funding-pulse"),
       data && data.pulse && Array.isArray(data.pulse.levels) ? data.pulse.levels : null

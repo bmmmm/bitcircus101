@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Inline includes/site-skip.html, site-header.html, and site-footer.html into
- * each allowlisted page. Edit the partials, then run: npm run build:layout
+ * each allowlisted page. Edit the partials, then run: pnpm run build:layout
  *
  * The footer's "LIGHTS ON?" percent is stamped in here from funding.json
  * (data-funding on .footer__status), so main.js renders it from the HTML and

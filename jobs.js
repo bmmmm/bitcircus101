@@ -178,10 +178,6 @@
     region.removeAttribute("aria-busy");
   }
 
-  // The note that is always up: an empty slot on the wall, drawn like a real
-  // card so the shape of the offer is visible before anyone has bought one.
-  // Dashed frame, no date line, and its action goes to the how-to instead of
-  // out to a vacancy.
   // ── States ────────────────────────────────────────────────────────────────
   // No visible "loading" line on purpose: the invite note is on the wall from
   // the first paint, and a one-line placeholder that appears and goes away

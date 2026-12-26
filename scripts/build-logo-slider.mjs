@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Regenerate the homepage "Freund*innen" logo strip from files in images/logo-slider/.
- * Run after adding or removing logos: npm run build:logos
+ * Run after adding or removing logos: pnpm run build:logos
  */
 import fs from "fs";
 import path from "path";

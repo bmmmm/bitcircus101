@@ -7,7 +7,7 @@
  * an ICS fallback. Loads neither ics-core.js nor events.js; the few shared
  * lines (pad, esc, day/month names) are re-declared locally, the same way
  * main.js does for the homepage preview. events-core.js is loaded for the
- * cancel marker only (isCancelledTitle / stripCancelMarker).
+ * shared event rules (cancel marker, source relation and badge, isOver).
  *
  * The wall shows what the events actually carry — description, location, the
  * full time window, all tags — not just a title line. Two shapes follow from
