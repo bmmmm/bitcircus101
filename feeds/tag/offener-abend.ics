@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//bitcircus101//events//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:bitcircus101 – Termine: #offener-abend
+X-WR-TIMEZONE:Europe/Berlin
+BEGIN:VTIMEZONE
+TZID:Europe/Berlin
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:0c71b7e2-71ed-4467-9ed7-fcb30ea3fcb8@bitcircus101.de-20270116T1100@bitc
+ ircus101.de
+DTSTAMP:20261222T161736Z
+DTSTART;TZID=Europe/Berlin:20270116T110000
+DTEND;TZID=Europe/Berlin:20270116T190000
+SUMMARY:Hack den Stadtrat: Mitmach-Tag zu offenen Daten und KI (2. Ausgabe)
+DESCRIPTION:Mit offenen Ratsdaten\, offenen Daten der Stadt und KI-Werkzeug
+ en selbst herausfinden\, was im Bonner Rat beschlossen wird und was es in 
+ der Stadt bewirkt. Kostenlos\, kein Programmierwissen nötig. Vorbeikommen
+ \, wann es passt.\n\nAblauf:\n11:00 Ankommen\, Kaffee\, Laptops auspacken\
+ n11:30 Kick-off\, die Challenges werden vorgestellt\n12:00 Loslegen in Tea
+ ms\n13:30 Mittagspause\n15:00 Zweiter Kick-off für alle\, die später kom
+ men\n17:30 Demos der Teams\n18:30 Feedback und Ausblick\, danach Ende offe
+ n\n\nMitbringen: Neugier\, eine eigene Frage an Rat oder Stadt und\, wenn 
+ vorhanden\, einen Laptop.\n\nUm Anmeldung wird gebeten bis 10.01.2027 an g
+ oern@machdenstaat.de. Wer spontan kommt\, ist auch willkommen.\n\nVeransta
+ ltet von Mach! Den! Staat!\, einer ehrenamtlichen Civic-Tech-Initiative au
+ s Bonn.\nAlle Infos und Challenges: https://machdenstaat.de/blog/hack-den-
+ stadtrat-2027/
+LOCATION:Dorotheenstraße 101\, 53111 Bonn
+URL:https://bitcircus101.de/calendar/
+CATEGORIES:offener-abend
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>bitcircus101 – Termine: #offener-abend</title>
+    <link>https://bitcircus101.de/events</link>
+    <description>Gefiltert nach #offener-abend – alle Termine im bitcircus101 mit diesem Schlagwort.</description>
+    <language>de-de</language>
+    <ttl>30</ttl>
+    <image>
+      <url>https://bitcircus101.de/images/icon-192.png</url>
+      <title>bitcircus101 – Termine: #offener-abend</title>
+      <link>https://bitcircus101.de/events</link>
+    </image>
+    <lastBuildDate>Tue, 22 Dec 2026 16:17:36 +0000</lastBuildDate>
+    <atom:link href="https://bitcircus101.de/feeds/tag/offener-abend.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>[2027-01-16 11:00] Hack den Stadtrat: Mitmach-Tag zu offenen Daten und KI (2. Ausgabe) @ Dorotheenstraße 101, 53111 Bonn</title>
+      <link>https://bitcircus101.de/e/151e60aa98ff/</link>
+      <description>Mit offenen Ratsdaten, offenen Daten der Stadt und KI-Werkzeugen selbst herausfinden, was im Bonner Rat beschlossen wird und was es in der Stadt bewirkt. Kostenlos, kein Programmierwissen nötig. Vorbeikommen, wann es passt.
+
+Ablauf:
+11:00 Ankommen, Kaffee, Laptops auspacken
+11:30 Kick-off, die …</description>
+      <content:encoded>&lt;p&gt;Mit offenen Ratsdaten, offenen Daten der Stadt und KI-Werkzeugen selbst herausfinden, was im Bonner Rat beschlossen wird und was es in der Stadt bewirkt. Kostenlos, kein Programmierwissen nötig. Vorbeikommen, wann es passt.&lt;/p&gt;
+&lt;p&gt;Ablauf:&lt;br /&gt;11:00 Ankommen, Kaffee, Laptops auspacken&lt;br /&gt;11:30 Kick-off, die Challenges werden vorgestellt&lt;br /&gt;12:00 Loslegen in Teams&lt;br /&gt;13:30 Mittagspause&lt;br /&gt;15:00 Zweiter Kick-off für alle, die später kommen&lt;br /&gt;17:30 Demos der Teams&lt;br /&gt;18:30 Feedback und Ausblick, danach Ende offen&lt;/p&gt;
+&lt;p&gt;Mitbringen: Neugier, eine eigene Frage an Rat oder Stadt und, wenn vorhanden, einen Laptop.&lt;/p&gt;
+&lt;p&gt;Um Anmeldung wird gebeten bis 10.01.2027 an goern@machdenstaat.de. Wer spontan kommt, ist auch willkommen.&lt;/p&gt;
+&lt;p&gt;Veranstaltet von Mach! Den! Staat!, einer ehrenamtlichen Civic-Tech-Initiative aus Bonn.&lt;br /&gt;Alle Infos und Challenges: &lt;a href=&quot;https://machdenstaat.de/blog/hack-den-stadtrat-2027/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;https://machdenstaat.de/blog/hack-den-stadtrat-2027/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://bitcircus101.de/e/151e60aa98ff/&quot;&gt;Details, Kalendereintrag (.ics) und Ort&lt;/a&gt;&lt;/p&gt;</content:encoded>
+      <category>#offener-abend</category>
+      <pubDate>Tue, 22 Dec 2026 16:17:36 +0000</pubDate>
+      <guid isPermaLink="false">0c71b7e2-71ed-4467-9ed7-fcb30ea3fcb8@bitcircus101.de-20270116T1100</guid>
+    </item>
+  </channel>
+</rss>
