@@ -29,14 +29,6 @@
   var Core = window.FinanzCore;
   var ANIM_MS = 750;
 
-  var ICONS = {
-    solar: "☀", // ☀
-    iron: "⚙", // ⚙
-    books: "≡", // ≡
-    tool: "⚒", // ⚒
-    chip: "▣", // ▣
-  };
-
   var reduceMotion = false;
   try {
     reduceMotion = !!(
@@ -54,12 +46,6 @@
       .replace(/'/g, "&#39;");
   }
 
-  function iconFor(key) {
-    // key may be a named glyph ("solar") or already a literal symbol ("☀").
-    // Fall back to the key itself so finanz.json can carry symbols directly.
-    return ICONS[key] || key || "❖"; // ❖ default
-  }
-
   function barMarkup(bar) {
     return (
       '<span class="projekt-bar__filled" aria-hidden="true">' +
@@ -68,6 +54,43 @@
       '<span class="projekt-bar__empty" aria-hidden="true">' +
       bar.empty +
       "</span>"
+    );
+  }
+
+  // ── Markup: parts both card kinds share ───────────────────────────────────
+
+  // Chrome line plus the opened body: title, tagline, description.
+  function cardHead(item, dir) {
+    var html =
+      '<div class="projekt-panel__chrome" aria-hidden="true">' +
+      '<span class="projekt-panel__path">~/' +
+      dir +
+      "/" +
+      esc(item.id) +
+      "</span></div>" +
+      '<div class="projekt-panel__body">' +
+      '<h3 class="projekt-panel__title">' +
+      esc(item.title) +
+      "</h3>";
+    if (item.tagline) {
+      html += '<p class="projekt-panel__tagline">' + esc(item.tagline) + "</p>";
+    }
+    if (item.description) {
+      html += '<p class="projekt-panel__desc">' + esc(item.description) + "</p>";
+    }
+    return html;
+  }
+
+  function donateLink(item, label) {
+    var dt = Core.donateTarget(item);
+    return (
+      '<a class="projekt-action projekt-action--donate" href="' +
+      esc(dt.href) +
+      '"' +
+      (dt.external ? ' target="_blank" rel="noopener noreferrer"' : "") +
+      ">&gt;&nbsp;" +
+      label +
+      "</a>"
     );
   }
 
@@ -86,27 +109,7 @@
       p.target +
       '">';
 
-    html +=
-      '<div class="projekt-panel__chrome" aria-hidden="true">' +
-      '<span class="projekt-panel__dot"></span>' +
-      '<span class="projekt-panel__path">~/projekte/' +
-      esc(p.id) +
-      "</span></div>";
-
-    html += '<div class="projekt-panel__body">';
-    html +=
-      '<h3 class="projekt-panel__title">' +
-      '<span class="projekt-panel__icon" aria-hidden="true">' +
-      iconFor(p.icon) +
-      "</span> " +
-      esc(p.title) +
-      "</h3>";
-    if (p.tagline) {
-      html += '<p class="projekt-panel__tagline">' + esc(p.tagline) + "</p>";
-    }
-    if (p.description) {
-      html += '<p class="projekt-panel__desc">' + esc(p.description) + "</p>";
-    }
+    html += cardHead(p, "projekte");
 
     html +=
       '<div class="projekt-bar" role="progressbar" aria-valuemin="0"' +
@@ -141,14 +144,8 @@
     }
     html += "</p>";
 
-    var dt = Core.donateTarget(p);
     html += '<div class="projekt-panel__actions">';
-    html +=
-      '<a class="projekt-action projekt-action--donate" href="' +
-      esc(dt.href) +
-      '"' +
-      (dt.external ? ' target="_blank" rel="noopener noreferrer"' : "") +
-      ">&gt;&nbsp;unterstützen</a>";
+    html += donateLink(p, "unterstützen");
     if (p.kofiShop) {
       html +=
         '<a class="projekt-action projekt-action--shop" href="' +
@@ -173,27 +170,7 @@
       esc(m.id) +
       '">';
 
-    html +=
-      '<div class="projekt-panel__chrome" aria-hidden="true">' +
-      '<span class="projekt-panel__dot"></span>' +
-      '<span class="projekt-panel__path">~/kosten/' +
-      esc(m.id) +
-      "</span></div>";
-
-    html += '<div class="projekt-panel__body">';
-    html +=
-      '<h3 class="projekt-panel__title">' +
-      '<span class="projekt-panel__icon" aria-hidden="true">' +
-      iconFor(m.icon) +
-      "</span> " +
-      esc(m.title) +
-      "</h3>";
-    if (m.tagline) {
-      html += '<p class="projekt-panel__tagline">' + esc(m.tagline) + "</p>";
-    }
-    if (m.description) {
-      html += '<p class="projekt-panel__desc">' + esc(m.description) + "</p>";
-    }
+    html += cardHead(m, "kosten");
 
     html +=
       '<p class="projekt-panel__amounts">' +
@@ -202,14 +179,8 @@
       "</span>" +
       ' <span class="projekt-panel__permonth">/ Monat</span></p>';
 
-    var dt = Core.donateTarget(m);
     html += '<div class="projekt-panel__actions">';
-    html +=
-      '<a class="projekt-action projekt-action--donate" href="' +
-      esc(dt.href) +
-      '"' +
-      (dt.external ? ' target="_blank" rel="noopener noreferrer"' : "") +
-      ">&gt;&nbsp;Unterstützer:in werden</a>";
+    html += donateLink(m, "Unterstützer:in werden");
     html += "</div>";
 
     html += "</div></article>"; // body + article
@@ -349,7 +320,6 @@
       for (var i = 0; i < einmalig.length; i++) {
         var src = einmalig[i];
         var view = Core.computeProject(src, { currency: currency });
-        view.icon = src.icon;
         view.tagline = src.tagline;
         view.description = src.description;
         view.kofi = src.kofi;

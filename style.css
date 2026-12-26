@@ -1770,7 +1770,6 @@ h3.sidenote__title::before { content: none; }
     font-size: var(--fs-label);
     user-select: none;
 }
-.projekt-panel__dot { display: none; }
 .projekt-panel__path { letter-spacing: 0.03em; }
 
 .projekt-panel__body { padding: 0.9rem 1.1rem; }
@@ -1781,7 +1780,6 @@ h3.sidenote__title::before { content: none; }
     color: var(--ink-max);
 }
 .projekt-panel__title::before { content: none; }
-.projekt-panel__icon { display: none; }
 .projekt-panel__tagline { color: var(--ink-dim); font-size: var(--fs-small); margin: 0 0 0.75rem; }
 .projekt-panel__desc { color: var(--ink); font-size: var(--fs-small); margin: 0 0 0.75rem; }
 
