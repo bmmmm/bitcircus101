@@ -2072,6 +2072,25 @@ test.describe('Event details', () => {
         await expect(card.locator('.event-card__desc--full')).toBeVisible();
     });
 
+    test('a #ev- permalink scrolls once, not again on every re-render', async ({ page }) => {
+        const data = buildEventsData();
+        const target = data.events[3];
+        await useEventsFixture(page, data);
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        const anchor = `ev-${target.date}-monatstreffen-orga`;
+        await page.goto(`/events.html#${anchor}`);
+        const card = page.locator(`#${anchor}`);
+        await expect(card).toBeInViewport();
+
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await expect(card, 'the premise: from the top the card is off screen').not.toBeInViewport();
+        // a query every card matches: the list re-renders and keeps the target
+        await page.locator('.events-toolbar input[type="search"]').fill('e');
+        await expect(page).toHaveURL(/q=e/);
+        await expect(card).toBeAttached();
+        await expect(card).not.toBeInViewport();
+    });
+
     test('months unfold until six cards show, and a card names its time window', async ({ page }) => {
         // Thursday 29 Oct, one card left in October: the current month alone
         // left that single card in view and folded the next weeks away.

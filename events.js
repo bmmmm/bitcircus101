@@ -149,6 +149,7 @@
   }
 
   var lastUrl = null;
+  var scrolledHash = null;
   function syncUrl() {
     var url = window.location.pathname + serializeState() + window.location.hash;
     if (url === lastUrl) return; // Safari throttles replaceState (~100 calls/30s)
@@ -764,8 +765,13 @@
         }
         var fold = target.querySelector(".event-card__more");
         if (fold) fold.open = true;
-        var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        target.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+        // once per anchor: syncUrl keeps the hash, and a filter click or a
+        // search keystroke must not drag the reader back to the card
+        if (scrolledHash !== window.location.hash) {
+          scrolledHash = window.location.hash;
+          var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          target.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+        }
       }
     }
   }
