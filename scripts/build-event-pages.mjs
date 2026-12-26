@@ -266,9 +266,7 @@ export function headShell({ depth, assetVersion, title, description, canonical, 
         <meta property="og:image:alt" content="${esc(OG_IMAGE_ALT)}" />
         <meta property="og:locale" content="de_DE" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="${esc(title)}" />
         <meta name="twitter:description" content="${esc(description)}" />
-        <meta name="twitter:image" content="${esc(OG_IMAGE)}" />
         <meta name="twitter:image:alt" content="${esc(OG_IMAGE_ALT)}" />
         <meta name="theme-color" content="#0a0a0a" />
         <link rel="canonical" href="${esc(canonical)}" />
