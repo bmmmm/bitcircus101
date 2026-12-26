@@ -1336,8 +1336,6 @@ a.event-card__origin:hover span { color: inherit; }
 }
 .event-card__more[open] .event-card__teaser { display: none; }
 .event-card__more[open] .event-card__more-label::after { content: "[weniger]"; }
-.event-card__more[open] > summary { margin-bottom: 0; }
-.event-card__more[open] > .event-card__desc--full { margin-top: 0; }
 .event-card__location {
     font-size: var(--fs-label);
     color: var(--ink-dim);
@@ -1523,7 +1521,6 @@ a.event-tag:hover { background: var(--ink); color: var(--paper); }
     font-size: var(--fs-small);
     line-height: 1.9;
 }
-.event-page__series .event-card__cancelled { font-size: 0.7rem; margin-left: 1ch; }
 
 .event-page__actions {
     display: flex;
@@ -2397,12 +2394,6 @@ html[data-theme="light"] .logo-slider__item:focus-within .logo-slider__img { fil
    ASCII playground (/ascii/) — hidden page, shares the tokens
    ============================================================================= */
 .ascii-playground-body { padding: 0; }
-
-.ascii-playground {
-    max-width: var(--measure);
-    margin: 0 auto;
-    padding: 1.5rem var(--gutter) 3rem;
-}
 
 /* Masthead and footer share the content column: <main> is centred on
    --measure. */
