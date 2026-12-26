@@ -6,15 +6,6 @@
   // Utility Functions
   // =============================================================================
   const utils = {
-    // Safely get element by ID
-    getElementById: (id) => document.getElementById(id),
-
-    // Safely query selector
-    querySelector: (selector) => document.querySelector(selector),
-
-    // Safely query selector all
-    querySelectorAll: (selector) => document.querySelectorAll(selector),
-
     // Add event listener with error handling
     addEventListenerSafe: (element, event, handler, options = {}) => {
       if (element && typeof handler === "function") {
@@ -54,8 +45,8 @@
   // =============================================================================
   const Navigation = {
     init() {
-      const menuToggle = utils.getElementById("menu-toggle");
-      const mainNav = utils.getElementById("main-nav");
+      const menuToggle = document.getElementById("menu-toggle");
+      const mainNav = document.getElementById("main-nav");
 
       if (!mainNav) return;
 
@@ -186,7 +177,7 @@
       for (let i = 0; i < links.length; i++) {
         const a = links[i];
         const raw = a.getAttribute("href");
-        if (!raw || raw === "feed.xml") continue;
+        if (!raw) continue;
 
         let resolved;
         try {
@@ -220,7 +211,7 @@
         return;
       }
       window.addEventListener("hashchange", () => {
-        const mainNav = utils.getElementById("main-nav");
+        const mainNav = document.getElementById("main-nav");
         if (!mainNav) return;
         Navigation.markCurrentPage(mainNav);
       });
@@ -260,7 +251,7 @@
     },
 
     init() {
-      this.elements.carousel = utils.querySelector(".carousel");
+      this.elements.carousel = document.querySelector(".carousel");
       if (!this.elements.carousel) return;
 
       this.cacheElements();
@@ -487,7 +478,7 @@
     // Reflect isAutoRotateEnabled on the toggle button + container. Guarded so it is
     // safe on pages where the carousel has no toggle button.
     syncToggleUI() {
-      const { toggleButton, container } = this.elements;
+      const { toggleButton } = this.elements;
       const playing = this.state.isAutoRotateEnabled;
       if (toggleButton) {
         // ︎ forces text presentation — keeps the glyphs monochrome.
@@ -496,7 +487,6 @@
         toggleButton.setAttribute("aria-label", label);
         toggleButton.setAttribute("title", label);
       }
-      if (container) container.classList.toggle("manual-mode", !playing);
     },
   };
 
@@ -505,9 +495,9 @@
   // =============================================================================
   const MapHandler = {
     init() {
-      const showMapBtn = utils.getElementById("show-map-btn");
-      const mapContainer = utils.getElementById("osm-map-container");
-      const osmMap = utils.getElementById("osm-map");
+      const showMapBtn = document.getElementById("show-map-btn");
+      const mapContainer = document.getElementById("osm-map-container");
+      const osmMap = document.getElementById("osm-map");
 
       if (!showMapBtn || !mapContainer || !osmMap) return;
 
@@ -614,7 +604,7 @@
 
     setupNavHighlight() {
       if (!("IntersectionObserver" in window)) return;
-      const mainNav = utils.getElementById("main-nav");
+      const mainNav = document.getElementById("main-nav");
       // Build map of hash → nav link (handles both "#id" and "page.html#id")
       const navLinks = {};
       document.querySelectorAll("nav a[href*='#']").forEach(link => {
@@ -946,7 +936,7 @@
   // =============================================================================
   const EventsPreview = {
     init() {
-      const el = utils.getElementById("next-events-list");
+      const el = document.getElementById("next-events-list");
       if (!el) return;
 
       fetch("events-data.json")
@@ -1041,7 +1031,7 @@
       // The percent arrives in the HTML: scripts/inject-layout.mjs stamps it
       // from funding.json at build time, so no page fetches that file. Without
       // the attribute the span keeps its static "lights: on" text.
-      utils.querySelectorAll(".footer__status").forEach(function (el) {
+      document.querySelectorAll(".footer__status").forEach(function (el) {
         var pct = parseInt(el.getAttribute("data-funding"), 10);
         if (!isNaN(pct)) FundingStatus.render(el, pct);
       });
@@ -1174,7 +1164,7 @@
   // =============================================================================
   const LogoSliderLazy = {
     init() {
-      const root = utils.getElementById("freundinnen");
+      const root = document.getElementById("freundinnen");
       if (!root) return;
       const imgs = root.querySelectorAll("img.logo-slider__img[data-src]");
       if (!imgs.length) return;
@@ -1216,7 +1206,7 @@
   const FooterYear = {
     init() {
       const year = new Date().getFullYear();
-      utils.querySelectorAll(".footer__year").forEach((el) => {
+      document.querySelectorAll(".footer__year").forEach((el) => {
         el.textContent = year;
       });
     },
@@ -1227,7 +1217,7 @@
   // =============================================================================
   const Theme = {
     init() {
-      const btn = utils.getElementById("theme-toggle");
+      const btn = document.getElementById("theme-toggle");
       if (!btn) return;
       const isLight = () => document.documentElement.dataset.theme === "light";
       btn.setAttribute("aria-pressed", String(isLight()));
@@ -1250,9 +1240,9 @@
       if (!navigator.clipboard || !navigator.clipboard.writeText) return;
       // The aria-label hides the button's "✓", so the outcome is also spoken
       // through the page's polite live region (#copy-status, sr-only).
-      const status = utils.getElementById("copy-status");
+      const status = document.getElementById("copy-status");
       const say = (msg) => { if (status) status.textContent = msg; };
-      utils.querySelectorAll("button[data-copy]").forEach((btn) => {
+      document.querySelectorAll("button[data-copy]").forEach((btn) => {
         // Read once: a second click while "✓" shows must not take it for the label.
         const label = btn.textContent;
         let timer = 0;
