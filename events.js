@@ -736,6 +736,7 @@
         var href = btn.getAttribute("data-href");
         var url = window.location.origin + window.location.pathname + href;
         window.history.replaceState(null, "", href);
+        scrolledHash = href; // the card is on screen already
         if (!navigator.clipboard || !navigator.clipboard.writeText) return;
         navigator.clipboard.writeText(url).then(function () {
           var orig = btn.innerHTML;
