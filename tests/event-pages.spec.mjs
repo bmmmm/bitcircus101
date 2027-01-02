@@ -273,7 +273,7 @@ describe("renderEventPage", () => {
     const refs = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(
       refs.map((r) => r.replace(/^(\.\.\/)+/, "").replace(/\?.*$/, "")),
-      ["storage.js", "main.js"]
+      ["storage.js", "events-core.js", "main.js"]
     );
     for (const ref of refs) {
       const bare = ref.replace(/^(\.\.\/)+/, "").replace(/\?.*$/, "");
@@ -353,8 +353,8 @@ describe("renderEventPage", () => {
     assert.match(out, /&lt;img src=x onerror=alert\(1\)&gt;/);
     assert.ok(!out.includes("<b>x</b>"), "raw markup from the description reached the page");
     assert.ok(!out.includes('href="javascript:'), "javascript: became a link");
-    // Exactly the two <script> elements this generator emits, no third one.
-    assert.equal([...out.matchAll(/<script\b/g)].length, 4, "unexpected number of <script> elements");
+    // Exactly the three <script> elements this generator emits, no further one.
+    assert.equal([...out.matchAll(/<script\b/g)].length, 5, "unexpected number of <script> elements");
   });
 
   // Another group's event says whose it is above everything else and links

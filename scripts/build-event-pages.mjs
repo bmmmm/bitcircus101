@@ -349,8 +349,9 @@ function osmHref(location) {
 }
 
 /**
- * The page skeleton. Exactly two scripts: storage.js and main.js carry the nav
- * and the theme toggle, and both are listed in cache-bust.mjs ASSETS, so their
+ * The page skeleton. Exactly three scripts: storage.js and main.js carry the nav
+ * and the theme toggle, events-core.js the rules behind the footer's next
+ * event; all are listed in cache-bust.mjs ASSETS, so their
  * ?v= is stamped by the deploy like every other page's. Nothing else — a
  * generated page has no list to render and no filter to run.
  */
@@ -370,6 +371,7 @@ ${body}
         </main>
 ${footer}
         <script defer src="${p}storage.js${v}"></script>
+        <script defer src="${p}events-core.js${v}"></script>
         <script defer src="${p}main.js${v}"></script>
     </body>
 </html>

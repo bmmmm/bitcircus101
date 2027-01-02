@@ -564,7 +564,7 @@ test.describe('Navigation', () => {
         await page.keyboard.press('s');
         await expect(html).toHaveAttribute('data-spatnav', '');
         await expect(page.locator('nav .nav__brand')).toBeFocused();
-        await expect(page.locator('.footer__mode')).toHaveText('-- WASD --');
+        await expect(page.locator('.footer__mode')).toBeVisible();
         const onBrand = await focused();
         beside(onBrand, 'brand');
         expect(onBrand.glyph.pinned, 'the ▶ beside the sticky brand is not fixed').toBe(true);
@@ -644,7 +644,7 @@ test.describe('Navigation', () => {
         const held = await focused();
         await page.clock.runFor(5_000);
         await expect(html).not.toHaveAttribute('data-spatnav');
-        await expect(page.locator('.footer__mode')).toHaveText('-- OPEN --');
+        await expect(page.locator('.footer__mode')).toBeHidden();
         const after = await focused();
         expect(after.glyph, 'the ▶ outlived the mode').toBeNull();
         expect({ ...after, glyph: held.glyph }).toEqual(held);
@@ -1049,6 +1049,47 @@ test.describe('Events page', () => {
 test.describe('Events content', () => {
     test.beforeEach(async ({ page }) => {
         await useEventsFixture(page);
+    });
+
+    test('the footer says closed with the next event, open only while one runs', async ({ page }) => {
+        const data = buildEventsData();
+        const [first] = data.events;
+        const at = (time, days = 0) => {
+            const d = new Date(`${first.date}T${time}:00`);
+            d.setDate(d.getDate() + days);
+            return d;
+        };
+        // Neither may become the next event: a friend's and a cancelled one.
+        const before = at('12:00', -1);
+        const day = `${before.getFullYear()}-${String(before.getMonth() + 1).padStart(2, '0')}-${String(before.getDate()).padStart(2, '0')}`;
+        data.events.push(
+            { ...first, id: 'friend', source: 'Datenburg e.V.', date: day, endDate: day },
+            { ...first, id: 'cancelled', title: 'ABGESAGT: Linkup', date: day, endDate: day });
+        first.title = 'Hardware Hackingabend mit einem wirklich sehr langen Titel für schmale Bildschirme';
+        await useEventsFixture(page, data);
+        await page.setViewportSize({ width: 320, height: 640 });
+        await page.clock.install({ time: before });
+        // A generated page: the link must resolve from its deeper directory too.
+        await page.goto('/calendar/');
+        const state = page.locator('.footer__state');
+        const link = page.locator('.footer__next-link');
+        await expect(state).toHaveText('CLOSED - next event:');
+        await expect(link).toContainText(/^(so|mo|di|mi|do|fr|sa) \d\d\.\d\d\. 19:00 · Hardware/);
+        expect(await link.evaluate((a) => new URL(a.href).pathname)).toBe(`/e/${first.id}/`);
+        const box = await link.boundingBox();
+        expect(box.height, 'tap target').toBeGreaterThanOrEqual(40);
+        expect(box.x + box.width, 'the link leaves the phone screen').toBeLessThanOrEqual(320);
+        expect(await page.evaluate(() => document.querySelector('.footer__bar').scrollWidth)).toBeLessThanOrEqual(320);
+
+        // The open page follows the clock.
+        await page.clock.setSystemTime(at('20:00'));
+        await page.clock.runFor(61_000);
+        await expect(state).toHaveText('OPEN - now:');
+        await expect(link).toHaveText(first.title);
+        await page.clock.setSystemTime(at('22:30'));
+        await page.clock.runFor(61_000);
+        await expect(state).toHaveText('CLOSED - next event:');
+        await expect(link).toContainText('Lötworkshop');
     });
 
     test('tags, filtering and month grouping work when events are loaded', async ({ page }) => {

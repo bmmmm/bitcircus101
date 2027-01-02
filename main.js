@@ -40,6 +40,20 @@
     el.focus({ preventScroll: !!preventScroll });
   }
 
+  // Site root, from this script's own address: the generated pages (/e/<id>/,
+  // /calendar/) carry the same footer from a deeper directory.
+  const SITE_ROOT = new URL(".", document.currentScript.src).href;
+
+  // events-data.json, fetched once per page for the preview and the footer.
+  let eventsData = null;
+  function loadEventsData() {
+    if (!eventsData) {
+      eventsData = fetch(SITE_ROOT + "events-data.json")
+        .then((res) => (res.ok ? res.json() : Promise.reject()));
+    }
+    return eventsData;
+  }
+
   // =============================================================================
   // Navigation Module
   // =============================================================================
@@ -871,11 +885,8 @@
 
     arm() {
       document.documentElement.dataset.spatnav = "";
-      if (!this.modeline) {
-        this.modeline = document.querySelector(".footer__mode");
-        if (this.modeline) this.restingText = this.modeline.textContent;
-      }
-      if (this.modeline) this.modeline.textContent = "-- WASD --";
+      if (!this.modeline) this.modeline = document.querySelector(".footer__mode");
+      if (this.modeline) this.modeline.hidden = false;
       if (!this.cursor) {
         this.cursor = document.createElement("span");
         this.cursor.className = "spatnav-cursor";
@@ -890,7 +901,7 @@
     exit() {
       if (!("spatnav" in document.documentElement.dataset)) return;
       delete document.documentElement.dataset.spatnav;
-      if (this.modeline) this.modeline.textContent = this.restingText;
+      if (this.modeline) this.modeline.hidden = true;
       if (this.cursor) this.cursor.hidden = true;
       clearTimeout(this.timer);
     },
@@ -939,8 +950,7 @@
       const el = document.getElementById("next-events-list");
       if (!el) return;
 
-      fetch("events-data.json")
-        .then((res) => (res.ok ? res.json() : Promise.reject()))
+      loadEventsData()
         .then((data) => {
           var events = data.events;
           if (events && events.length) this.render(events, el, data.sources || null);
@@ -1020,6 +1030,58 @@
 
       el.innerHTML = html;
       el.removeAttribute("aria-busy");
+    },
+  };
+
+  // =============================================================================
+  // Footer: closed/open and the next event
+  // =============================================================================
+  // "OPEN" is a claim, so it only stands while an event at bitcircus101 runs
+  // (events-core isRunning). Without data or events-core.js the footer keeps
+  // its static link to the events page and claims nothing.
+  const FooterNext = {
+    init() {
+      const state = document.querySelector(".footer__state");
+      const link = document.querySelector(".footer__next-link");
+      const core = window.EventsCore;
+      if (!state || !link || !core) return;
+
+      loadEventsData()
+        .then((data) => {
+          if (!Array.isArray(data.events)) return;
+          const update = () => this.render(state, link, data, core);
+          update();
+          // A page left open must not go on claiming yesterday's state.
+          setInterval(update, 60000);
+        })
+        .catch(() => {});
+    },
+
+    render(state, link, data, core) {
+      const now = new Date();
+      const relations = core.relationMap(data.sources);
+      const events = data.events
+        .filter((e) => core.sourceRelation(relations, e.source) !== "friend" &&
+          !core.isCancelledTitle(e.title) && !core.isOver(e, now))
+        .sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
+      const running = events.find((e) => core.isRunning(e, now));
+      // Started, yet not running: its end is unknown, so "next" would be wrong.
+      const started = (e) => e.time && new Date(e.date + "T" + e.time) <= now;
+      const event = running || events.find((e) => !started(e));
+
+      let text = "termine";
+      let href = "events.html";
+      if (event) {
+        const d = new Date(event.date + "T00:00:00");
+        const two = (n) => String(n).padStart(2, "0");
+        const when = ["so", "mo", "di", "mi", "do", "fr", "sa"][d.getDay()] + " " +
+          two(d.getDate()) + "." + two(d.getMonth() + 1) + "." + (event.time ? " " + event.time : "");
+        text = (running ? "" : when + " · ") + event.title;
+        if (event.id && event.page) href = "e/" + encodeURIComponent(event.id) + "/";
+      }
+      state.textContent = running ? "OPEN - now:" : "CLOSED - next event:";
+      link.textContent = text;
+      link.href = SITE_ROOT + href;
     },
   };
 
@@ -1274,6 +1336,7 @@
       Accessibility.init();
       SpatialNav.init();
       EventsPreview.init();
+      FooterNext.init();
       FundingStatus.init();
       ScrollTop.init();
       FooterYear.init();

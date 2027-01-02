@@ -52,7 +52,7 @@ scripts/inject-layout.mjs   Writes header/footer into the nine layout HTML files
                             fetches funding.json
 
 style.css                   Global styles (ink + one green accent, plain-text/man-page theme, dark default + light toggle)
-main.js                     Frontend: nav, carousel, map, events preview, footer, w/a/s/d cursor
+main.js                     Frontend: nav, carousel, map, events preview, footer (closed/open + next event), w/a/s/d cursor
 storage.js                  Central localStorage wrapper — all keys in one place, exception-safe
 
 events.js                   Frontend: fetches events-data.json, renders event cards, tag filtering

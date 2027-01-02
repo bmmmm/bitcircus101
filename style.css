@@ -2279,7 +2279,26 @@ html[data-theme="light"] .logo-slider__item:focus-within .logo-slider__img { fil
     padding: 0.35em var(--gutter);
 }
 .footer__sep { opacity: 0.5; }
-.footer__mode { font-weight: 700; letter-spacing: 0.05em; user-select: none; }
+.footer__mode,
+.footer__state { font-weight: 700; letter-spacing: 0.05em; }
+.footer__mode { user-select: none; }
+
+/* closed/open plus the event it refers to (main.js FooterNext); a long title
+   is cut, the date in front of it never is */
+.footer__next { display: flex; gap: 1ch; align-items: center; min-width: 0; max-width: 100%; }
+.footer__state { flex: none; }
+.footer__next-link {
+    min-width: 0;
+    max-width: 64ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: inherit;
+    text-decoration-color: currentColor;
+}
+.footer__next-link:hover { background: var(--paper); color: var(--ink); }
+/* --paper for the same reason as the funding button's ring below */
+.footer__next-link:focus-visible { outline-color: var(--paper); }
 
 .footer__status {
     position: relative;
@@ -3265,6 +3284,10 @@ html[data-theme="light"][data-palette="pride"] {
     .location-card__grid { grid-template-columns: 1fr; }
     .location-card__map-ascii { border-right: none; border-bottom: 1px solid var(--line); }
     .footer__status { margin-left: 0; width: 100%; }
+    /* a line of its own: state above, the link below as a full-width tap target */
+    .footer__next { flex-direction: column; align-items: stretch; gap: 0; width: 100%; padding-top: 0.35em; }
+    .footer__next-link { max-width: 100%; padding: 0.9em 0; }
+    .footer__sep--next { display: none; }
     /* phones are not the kiosk target, but it must not fall apart there:
        the time keeps its own line above the title, the side column goes */
     .kiosk-ev { grid-template-columns: 1fr; }
