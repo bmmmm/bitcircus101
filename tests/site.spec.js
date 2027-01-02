@@ -1080,6 +1080,11 @@ test.describe('Events content', () => {
         expect(box.height, 'tap target').toBeGreaterThanOrEqual(40);
         expect(box.x + box.width, 'the link leaves the phone screen').toBeLessThanOrEqual(320);
         expect(await page.evaluate(() => document.querySelector('.footer__bar').scrollWidth)).toBeLessThanOrEqual(320);
+        await page.locator('.footer__funding-bar').click();
+        const info = await page.locator('.footer__funding-info').boundingBox();
+        expect(info.x, 'the funding popover leaves the phone screen').toBeGreaterThanOrEqual(0);
+        expect(info.x + info.width, 'the funding popover leaves the phone screen').toBeLessThanOrEqual(320);
+        await page.keyboard.press('Escape');
 
         // The open page follows the clock.
         await page.clock.setSystemTime(at('20:00'));
@@ -3844,7 +3849,7 @@ test.describe('Accessibility', () => {
 
         // At the very end the footer scrolls in under the fixed button: it
         // must not cover a control there — on a desktop the funding status
-        // at the bar's right end, on a phone the impressum link above it.
+        // at the bar's right end, on a phone the footer links above it.
         await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
         await page.waitForTimeout(100); // the lift is placed on the next frame
         expect(await page.evaluate(() => {

@@ -2240,7 +2240,8 @@ html[data-theme="light"] .logo-slider__item:focus-within .logo-slider__img { fil
 }
 
 .footer__col { display: flex; flex-direction: column; gap: 0.25rem; }
-.footer__col--links { flex-direction: row; gap: 2ch; }
+.footer__col--links { flex-flow: row wrap; gap: 0.25rem 2ch; }
+.footer__col--links a { white-space: nowrap; }
 
 .footer__brand { color: var(--ink-max); font-weight: 700; letter-spacing: 0.04em; }
 .footer__tagline,
@@ -2364,7 +2365,7 @@ html[data-theme="light"] .logo-slider__item:focus-within .logo-slider__img { fil
 .footer__funding-info a:focus-visible { background: var(--ink); color: var(--paper); }
 
 @media (max-width: 600px) {
-    .footer__funding-info { right: auto; left: 0; white-space: normal; min-width: 240px; }
+    .footer__funding-info { white-space: normal; width: max-content; max-width: calc(100vw - 2 * var(--gutter)); }
 }
 
 /* =============================================================================
@@ -2397,15 +2398,8 @@ html[data-theme="light"] .logo-slider__item:focus-within .logo-slider__img { fil
     transition: opacity var(--transition), visibility var(--transition);
     z-index: var(--z-nav);
 }
-/* On a phone the bar wraps to two lines and the funding status moves left:
-   lifted, the button would land on the impressum link, while the corner it
-   sits in by default covers nothing. The lift is for the one-line bar only. */
-@media (max-width: 600px) {
-    .scroll-top { bottom: 1.25rem; }
-}
 .scroll-top.visible { opacity: 1; visibility: visible; pointer-events: auto; }
-/* Focus in reverse video too: on a phone the button sits on the light footer
-   bar at the page end, where an ink ring measured 1.40:1. */
+/* Focus in reverse video, like the hover. */
 .scroll-top:hover,
 .scroll-top:focus-visible { background: var(--ink); color: var(--paper); }
 
@@ -3283,7 +3277,8 @@ html[data-theme="light"][data-palette="pride"] {
     .way .lbl { grid-column: 2; }
     .location-card__grid { grid-template-columns: 1fr; }
     .location-card__map-ascii { border-right: none; border-bottom: 1px solid var(--line); }
-    .footer__status { margin-left: 0; width: 100%; }
+    /* keeps the links clear of the back-to-top button, lifted above the bar here */
+    .footer__col--links { padding-right: 56px; }
     /* a line of its own: state above, the link below as a full-width tap target */
     .footer__next { flex-direction: column; align-items: stretch; gap: 0; width: 100%; padding-top: 0.35em; }
     .footer__next-link { max-width: 100%; padding: 0.9em 0; }
