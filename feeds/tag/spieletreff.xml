@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>bitcircus101 – Termine: #spieletreff</title>
+    <link>https://bitcircus101.de/events</link>
+    <description>Gefiltert nach #spieletreff – alle Termine im bitcircus101 mit diesem Schlagwort.</description>
+    <language>de-de</language>
+    <ttl>30</ttl>
+    <image>
+      <url>https://bitcircus101.de/images/icon-192.png</url>
+      <title>bitcircus101 – Termine: #spieletreff</title>
+      <link>https://bitcircus101.de/events</link>
+    </image>
+    <lastBuildDate>Tue, 22 Dec 2026 16:17:36 +0000</lastBuildDate>
+    <atom:link href="https://bitcircus101.de/feeds/tag/spieletreff.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>[2027-01-30 13:00] Hololive-Fantreffen NRW @ Dorotheenstraße 101, 53111 Bonn</title>
+      <link>https://bitcircus101.de/e/a73dea2d06c8/</link>
+      <description>Offenes Treffen für Fans von hololive-Vtubern. Wir chillen, hören hololive Musik, schauen frei verfügbare Clips über den Beamer und spielen hololive OCG / Weiß Schwarz (zwei Starter Decks verfügbar, ansonsten Karten bitte selbst mitbringen). Essen: bei Bedarf über Lieferdienst der Wahl. Getränke …</description>
+      <content:encoded>&lt;p&gt;Offenes Treffen für Fans von hololive-Vtubern. Wir chillen, hören hololive Musik, schauen frei verfügbare Clips über den Beamer und spielen hololive OCG / Weiß Schwarz (zwei Starter Decks verfügbar, ansonsten Karten bitte selbst mitbringen). Essen: bei Bedarf über Lieferdienst der Wahl. Getränke gibt's vor Ort. Neue Leute sind herzlichst willkommen!&lt;/p&gt;
+&lt;p&gt;Plan:&lt;br /&gt;13:00 Doors Open&lt;br /&gt;14:00 freiwillige Vorstellungsrunde&lt;br /&gt;Danach: ggf. Essen bestellen (Zeitpunkt TBD)&lt;/p&gt;
+&lt;p&gt;Fan-Treffen, keine offizielle Veranstaltung von hololive production / COVER Corp.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://bitcircus101.de/e/a73dea2d06c8/&quot;&gt;Details, Kalendereintrag (.ics) und Ort&lt;/a&gt;&lt;/p&gt;</content:encoded>
+      <category>#offener-abend</category>
+      <category>#spieletreff</category>
+      <pubDate>Tue, 22 Dec 2026 16:17:36 +0000</pubDate>
+      <guid isPermaLink="false">f05db2c4-b3de-42bc-ac08-7ea66327d85f@bitcircus101.de-20270130T1300</guid>
+    </item>
+  </channel>
+</rss>
